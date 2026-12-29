@@ -93,7 +93,18 @@ body {
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <meta property="og:title" content="Sou9 La7ad سوق الاحد"><meta property="og:description" content="Kamyouna, flous 3ammek, w s7ab ma teth9ch fihom."><meta property="og:image" content="https://blackmoon681.github.io/sou9-la7ad-play/share.jpg"><meta property="og:type" content="website"><meta name="description" content="Kamyouna, flous 3ammek, w s7ab ma teth9ch fihom."><style>#status{background-color:#E8D4A6 !important}body{background-color:#E8D4A6 !important}</style>
-	</head>
+	<script id="keep-awake">(function () {
+  var draw = window.requestAnimationFrame.bind(window), list = new Map(), id = 0, asked = false;
+  function run() { var now = Array.from(list.values()), t = performance.now(); list.clear(); now.forEach(function (f) { try { f(t); } catch (e) { console.error(e); } }); }
+  window.requestAnimationFrame = function (f) { list.set(++id, f); if (!asked) { asked = true; draw(function () { asked = false; run(); }); } return id; };
+  window.cancelAnimationFrame = function (n) { list.delete(n); };
+  try {
+    var w = new Worker(URL.createObjectURL(new Blob(['setInterval(function(){postMessage(0)},100)'], { type: 'text/javascript' })));
+    w.onmessage = function () { if (document.hidden) run(); };
+  } catch (e) { console.warn('no worker'); }
+})();
+</script>
+</head>
 	<body>
 		<canvas id="canvas">
 			Your browser does not support the canvas tag.
@@ -111,7 +122,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":6449280,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":6468580,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
