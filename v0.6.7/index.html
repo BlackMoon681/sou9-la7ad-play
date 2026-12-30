@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="aeb">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>Sou9 La7ad</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #e8d4a6;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+<meta property="og:title" content="Sou9 La7ad سوق الاحد"><meta property="og:description" content="Kontra wala degla? Chkoun ynajem yetsaddak?"><meta property="og:image" content="https://blackmoon681.github.io/sou9-la7ad-play/share.jpg"><meta property="og:type" content="website"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0F4C81"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Sou9 La7ad"><meta name="description" content="Kontra wala degla? Chkoun ynajem yetsaddak?"><style>#status{background-color:#E8D4A6 !important}body{background-color:#E8D4A6 !important}</style>
+	<script id="keep-awake">(function () {
+  var draw = window.requestAnimationFrame.bind(window), list = new Map(), id = 0, asked = false;
+  function run() { var now = Array.from(list.values()), t = performance.now(); list.clear(); now.forEach(function (f) { try { f(t); } catch (e) { console.error(e); } }); }
+  window.requestAnimationFrame = function (f) { list.set(++id, f); if (!asked) { asked = true; draw(function () { asked = false; run(); }); } return id; };
+  window.cancelAnimationFrame = function (n) { list.delete(n); };
+  try {
+    var w = new Worker(URL.createObjectURL(new Blob(['setInterval(function(){postMessage(0)},100)'], { type: 'text/javascript' })));
+    w.onmessage = function () { if (document.hidden) run(); };
+  } catch (e) { console.warn('no worker'); }
+})();
+(function () {
+  var want = false, lock = null;
+  function ask() { if (want && !lock && !document.hidden && navigator.wakeLock) navigator.wakeLock.request('screen').then(function (l) { lock = l; l.addEventListener('release', function () { lock = null; }); if (!want) l.release(); }).catch(function () {}); }
+  var held = false;
+  function step() { if (!held) { held = true; history.pushState({ souk: 1 }, ''); } }
+  window.__soukStay = function (on) { want = on; if (on) { ask(); step(); } else { if (lock) lock.release(); if (held) history.back(); } };
+  window.addEventListener('popstate', function () { held = false; if (want) { step(); if (window.__soukBack) window.__soukBack(); } });
+  document.addEventListener('visibilitychange', ask);
+  var title = '';
+  window.__soukCall = function (t) { if (!document.hidden) return; if (!title) title = document.title; document.title = '🔴 ' + t; if (navigator.vibrate) navigator.vibrate([120, 60, 120]); };
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && title) { document.title = title; title = ''; } });
+  window.__soukShare = function (b64, name, text) {
+    var s = atob(b64), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
+    var f = new File([a], name, { type: 'image/jpeg' });
+    if (window.matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], text: text }).catch(function () {}); return 'share'; }
+    var l = document.createElement('a'); l.href = URL.createObjectURL(f); l.download = name; document.body.appendChild(l); l.click(); l.remove(); return 'saved';
+  };
+})();
+(function () {
+  var offer = null, ua = navigator.userAgent;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); offer = e; });
+  window.addEventListener('appinstalled', function () { offer = null; });
+  window.__soukCanInstall = function () {
+    if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) return '';      // it is already an app
+    if (offer) return 'ask';
+    return /iPhone|iPad|iPod/.test(ua) && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|FBAN|FBAV|Instagram/.test(ua) ? 'hand' : '';
+  };
+  window.__soukInstall = function () { if (!offer) return 'hand'; var e = offer; offer = null; e.prompt(); return 'ask'; };
+})();
+(function () {
+  var box = null;
+  function end() { if (box) { box.remove(); box = null; } }
+  function make(title, now, max, readonly) {
+    end(); box = document.createElement('div'); box.id = 'souk_ask'; box.style.cssText = 'position:fixed;inset:0;background:rgba(15,40,65,.62);z-index:9999;display:flex;justify-content:center;align-items:flex-start;font-family:system-ui,sans-serif';
+    var f = document.createElement('form'); f.style.cssText = 'margin-top:9vh;width:min(420px,calc(100vw - 32px));box-sizing:border-box;background:#FFF8E8;border:4px solid #C98B2B;border-radius:18px;padding:14px;display:grid;gap:10px;grid-template-columns:1fr auto';
+    var l = document.createElement('label'); l.textContent = title; l.htmlFor = 'souk_text'; l.style.cssText = 'grid-column:1/3;color:#17243D;font-weight:700;font-size:18px';
+    var i = document.createElement('input'); i.id = 'souk_text'; i.value = now; if (max > 0) i.maxLength = max; i.readOnly = readonly; i.dir = 'auto'; i.autocomplete = 'off'; i.setAttribute('enterkeyhint', 'done'); i.style.cssText = 'min-width:0;font-size:20px;padding:10px 12px;border:2px solid #1F6FB2;border-radius:12px;background:#fff;color:#17243D';
+    var b = document.createElement('button'); b.type = 'submit'; b.textContent = 'OK'; b.style.cssText = 'font-size:20px;font-weight:700;padding:10px 20px;border:0;border-radius:12px;background:#1F6FB2;color:#fff';
+    f.append(l, i, b); box.append(f); document.body.append(box); i.focus(); try { i.setSelectionRange(readonly ? 0 : i.value.length, i.value.length); } catch (e) {}
+    return [f, i];
+  }
+  window.__soukAsk = function (title, now, max, back) {
+    var x = make(title, now, max, false), f = x[0], i = x[1];
+    i.addEventListener('input', function () { back(i.value, 0); });
+    f.addEventListener('submit', function (e) { e.preventDefault(); var t = i.value; end(); back(t, 1); });
+    box.addEventListener('pointerdown', function (e) { if (e.target === box) { end(); back(i.value, 2); } });
+  };
+  window.__soukAskEnd = end;
+  window.__soukLink = function (url, text, title) {
+    var hand = function () { make(title, url, 0, true)[0].addEventListener('submit', function (e) { e.preventDefault(); end(); }); };
+    if (window.matchMedia('(pointer: coarse)').matches && navigator.share) { navigator.share({ text: text, url: url }).catch(function (e) { if (e.name !== 'AbortError') hand(); }); return 'share'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).catch(hand); return 'copy'; }
+    hand(); return 'hand';
+  };
+})();
+</script>
+<style>html,body{overscroll-behavior:none}#canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}</style>
+</head>
+	<body>
+		<canvas id="canvas">
+			Hal navigateur ma ynajemch y7ell ettor7. 7ell el lien fi Chrome wala Safari.
+		</canvas>
+
+		<noscript>
+			Hal navigateur ma ynajemch y7ell ettor7. 7ell el lien fi Chrome wala Safari.
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" class="show-image--true fullsize--false use-filter--true" src="index.png" alt="">
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		<script src="../engine/4.8.0-s1/index.js"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"../engine/4.8.0-s1/index","mainPack":"index.pck","experimentalVK":false,"fileSizes":{"index.pck":3084464,"../engine/4.8.0-s1/index.wasm":18842413},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	const SOUK_WORDS = {"page_old": "Hal navigateur ma ynajemch y7ell ettor7. 7ell el lien fi Chrome wala Safari.", "page_cut": "El connexion t9asset. 3awed jarreb.", "page_retry": "3awed", "page_copy": "Copi el lien", "copied": "Tcopia!"};
+	// The game cannot start: say it in derja, with the one thing that helps. (The words come from ui/texts.gd, see ../build.sh.)
+	function displayFailureNotice(err) {
+		console.warn('no start:', err && err.message ? err.message : err);
+		const old = missing.length !== 0, words = SOUK_WORDS;
+		statusNotice.style.cssText = 'background:#FFF8E8;color:#17243D;border:4px solid #C98B2B;border-radius:18px;padding:18px 20px;margin:0 16px;font:700 19px/1.4 system-ui,sans-serif;max-width:420px;position:relative;z-index:5';
+		statusNotice.textContent = old ? words.page_old : words.page_cut;
+		const b = document.createElement('button');
+		b.id = 'souk_help'; b.textContent = old ? words.page_copy : words.page_retry;
+		b.style.cssText = 'display:block;width:100%;margin-top:14px;padding:13px;border:0;border-radius:12px;background:#1F6FB2;color:#fff;font:inherit;cursor:pointer';
+		b.onclick = function () {
+			if (!old) { location.reload(); return; }
+			const show = function () { const i = document.createElement('input'); i.value = location.href; i.readOnly = true; i.style.cssText = 'width:100%;box-sizing:border-box;margin-top:12px;padding:10px;font:16px system-ui'; b.replaceWith(i); i.focus(); i.select(); };
+			if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { b.textContent = words.copied; }, show); else show();
+		};
+		statusNotice.appendChild(b);
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
+</html>
+
